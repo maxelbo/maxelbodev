@@ -11,13 +11,19 @@
 }
 
 html {
-  font-family: "Jost", "Zen Kaku Gothic Antique", "Noto Color Emoji", sans-serif !important;
+  font-family: "Jost", "Zen Kaku Gothic Antique", sans-serif !important;
   background-color: white;
   color: rgb(17 24 39);
 
   &.dark {
     background-color: rgb(17 24 39);
     color: rgb(243 244 246);
+  }
+}
+
+@supports font-tech(color-COLRv1) {
+  html {
+    font-family: "Jost", "Zen Kaku Gothic Antique", "Noto Color Emoji", sans-serif !important;
   }
 }
 

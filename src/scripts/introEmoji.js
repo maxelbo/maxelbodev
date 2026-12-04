@@ -38,17 +38,18 @@ function japanEmojiSwap() {
     "🚅",
     "🥷",
   ];
-  let i = 0;
+  if (!japanEmoji) return;
 
-  setInterval(() => {
-    if (japanEmoji) {
-      japanEmoji.textContent = emojiList[i];
-    }
+  let i = 0;
+  emojiInterval = setInterval(() => {
     i = (i + 1) % emojiList.length;
+    japanEmoji.textContent = emojiList[i];
   }, 1000);
 }
 
-document.addEventListener("astro:after-swap", japanEmojiSwap);
+let emojiInterval;
+
 document.addEventListener("astro:page-load", () => {
+  clearInterval(emojiInterval);
   japanEmojiSwap();
 });
